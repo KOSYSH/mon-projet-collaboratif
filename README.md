@@ -1,20 +1,20 @@
 # DevOps — Lab 2 · Workflow Git collaboratif
 
-[Énoncé MLIAEdu](https://mliaedu.toubkalit.com/student/courses/16/labs/420) · [Dépôt public](https://github.com/KOSYSH/mon-projet-collaboratif)
+[Énoncé MLIAEdu](https://mliaedu.toubkalit.com/student/courses/16/labs/420) · [Dépôt GitHub](https://github.com/KOSYSH/mon-projet-collaboratif)
 
-Deux copies locales simulent deux développeurs sur la même application JavaScript. Git gère les branches et leurs fusions. GitHub conserve les pull requests et leurs différences.
+Deux copies locales simulent deux développeurs sur la même application JavaScript. Les captures du terminal intégré de VS Code rejouent les étapes à partir des commits du lab.
 
 ## 1 à 4 — Préparer le projet et publier `main`
 
-Créer le dépôt public GitHub avec un README, relier la copie locale à `origin`, puis récupérer `main` avant de publier le premier `app.js`.
+Créer le dépôt GitHub avec un README, relier la copie locale à `origin`, puis récupérer `main` avant de publier le premier `app.js`.
 
 ![Configuration Git et historique initial dans le terminal intégré de VS Code](captures/01-vscode-initial.png)
 
 VS Code affiche le dépôt distant, le commit du README et celui de l’application. `node app.js` confirme que le programme de départ s’exécute.
 
-![Dépôt public GitHub avant les branches de fonctionnalité](captures/02-github-main-initial.png)
+![Dépôt GitHub avant les branches de fonctionnalité](captures/02-github-main-initial.png)
 
-La page GitHub montre la visibilité **Public**, la branche `main` et les deux fichiers de départ.
+La page GitHub montre la branche `main` et les deux fichiers de départ.
 
 ## 5 à 7 — Créer les branches et simuler deux développeurs
 
@@ -32,7 +32,7 @@ Après `git fetch origin`, Dév 1 peut voir `origin/feature/compteur`. Le graphe
 
 La [PR du compteur](https://github.com/KOSYSH/mon-projet-collaboratif/pull/1) est fusionnée en premier afin que `main` contienne une modification concurrente. Dév 1 met à jour `main` avec `git pull --ff-only`, revient sur `feature/salutation` et lance `git merge main`.
 
-![Conflit réel dans app.js et statut Git UU affichés dans VS Code](captures/05-vscode-conflit.png)
+![Commandes git merge, git status et git diff montrant le conflit dans le terminal de VS Code](captures/05-vscode-conflit.png)
 
 Les deux branches modifient les mêmes lignes de `app.js`. Le statut `UU` et les marqueurs montrent le conflit. La résolution conserve les deux fonctions et les trois affichages, puis un commit de fusion enregistre la résolution.
 
@@ -54,4 +54,4 @@ Après vérification des fusions, supprimer uniquement les branches intégrées 
 
 ![Historique Git final et résultat de node app.js dans VS Code](captures/08-vscode-validation.png)
 
-Le graphe conserve les deux fusions. Le programme affiche les salutations d’Alice et de Bob ainsi que `Nombre de mots : 3`. La vérification finale confirme que les deux fonctionnalités sont présentes sur `main`.
+L’historique affiche les deux commits de fusion. Le programme affiche les salutations d’Alice et de Bob ainsi que `Nombre de mots : 3`. La vérification finale confirme que les deux fonctionnalités sont présentes sur `main`.
